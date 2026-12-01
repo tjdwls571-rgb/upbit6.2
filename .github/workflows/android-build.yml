@@ -1,0 +1,42 @@
+name: Build Upbit Radar 6.2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Extract ZIP
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -name '*.zip' -print -quit)
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ZIP 파일이 없습니다."
+            exit 1
+          fi
+          mkdir -p /tmp/project
+          unzip -o "$ZIP_FILE" -d /tmp/project
+          cp -a /tmp/project/. .
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - run: gradle --no-daemon assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Upbit-Radar-6.2
+          path: app/build/outputs/apk/debug/app-debug.apk
