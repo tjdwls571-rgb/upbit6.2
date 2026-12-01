@@ -1,4 +1,4 @@
-name: Inspect App Structure
+name: Inspect Remaining Source
 
 on:
   workflow_dispatch:
@@ -9,16 +9,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Extract source
+      - name: Read source
         run: |
-          mkdir -p /tmp/source
           unzip -o upbit_flow_radar_pro_6_2_notification_fix.zip -d /tmp/source
 
-          echo "===== MAIN ACTIVITY ====="
-          cat /tmp/source/app/src/main/java/com/example/upbitradar/MainActivity.java
+          FILE=/tmp/source/app/src/main/assets/index.html
 
-          echo "===== HTML ELEMENT IDS ====="
-          grep -oE 'id="[^"]+"' /tmp/source/app/src/main/assets/index.html | sort -u
+          echo "===== HTML 1-34 ====="
+          sed -n '1,34p' "$FILE"
 
-          echo "===== JAVASCRIPT FUNCTIONS ====="
-          grep -nE 'function |async function |=> *\{' /tmp/source/app/src/main/assets/index.html
+          echo "===== ANALYSIS 64-67 ====="
+          sed -n '64,67p' "$FILE"
+
+          echo "===== HTML 120-END ====="
+          sed -n '120,$p' "$FILE"
