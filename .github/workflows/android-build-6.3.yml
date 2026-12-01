@@ -25,10 +25,10 @@ jobs:
           mkdir -p project
           unzip -o Upbit_Flow_Radar_PRO_6_3_UPLOAD.zip -d project
 
-      - - name: Build APK
+      - name: Build APK
         working-directory: project
         run: |
-          echo "android.useAndroidX=true" >> gradle.properties
+          echo 'android.useAndroidX=true' >> gradle.properties
           gradle --no-daemon assembleDebug
 
       - name: Upload APK
