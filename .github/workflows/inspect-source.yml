@@ -1,0 +1,19 @@
+name: Inspect 6.2 Source
+
+on:
+  workflow_dispatch:
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: List ZIP contents
+        run: |
+          ZIP_FILE="$(find . -maxdepth 1 -iname '*6_2*.zip' -print -quit)"
+          if [ -z "$ZIP_FILE" ]; then
+            echo "ZIP NOT FOUND"
+            exit 1
+          fi
+          unzip -l "$ZIP_FILE"
