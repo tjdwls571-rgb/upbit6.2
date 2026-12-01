@@ -1,4 +1,4 @@
-name: Inspect 6.2 Source
+name: Inspect App Structure
 
 on:
   workflow_dispatch:
@@ -9,11 +9,16 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: List ZIP contents
+      - name: Extract source
         run: |
-          ZIP_FILE="$(find . -maxdepth 1 -iname '*6_2*.zip' -print -quit)"
-          if [ -z "$ZIP_FILE" ]; then
-            echo "ZIP NOT FOUND"
-            exit 1
-          fi
-          unzip -l "$ZIP_FILE"
+          mkdir -p /tmp/source
+          unzip -o upbit_flow_radar_pro_6_2_notification_fix.zip -d /tmp/source
+
+          echo "===== MAIN ACTIVITY ====="
+          cat /tmp/source/app/src/main/java/com/example/upbitradar/MainActivity.java
+
+          echo "===== HTML ELEMENT IDS ====="
+          grep -oE 'id="[^"]+"' /tmp/source/app/src/main/assets/index.html | sort -u
+
+          echo "===== JAVASCRIPT FUNCTIONS ====="
+          grep -nE 'function |async function |=> *\{' /tmp/source/app/src/main/assets/index.html
