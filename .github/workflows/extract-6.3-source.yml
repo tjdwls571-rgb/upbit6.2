@@ -1,0 +1,32 @@
+
+name: Extract Upbit 6.3 source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/extract-6.3-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  extract-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract 6.3 archive
+        run: |
+          mkdir -p extracted-6.3
+          unzip -q Upbit_Flow_Radar_PRO_6_3_UPLOAD.zip -d extracted-6.3
+          echo "Extracted files:"
+          find extracted-6.3 -maxdepth 5 -type f -print
+
+      - name: Upload extracted source
+        uses: actions/upload-artifact@v4
+        with:
+          name: upbit-6.3-source
+          path: extracted-6.3/
+          retention-days: 1
