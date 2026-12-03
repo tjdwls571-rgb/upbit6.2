@@ -1,0 +1,28 @@
+
+name: Read Upbit 6.3 HTML source
+
+on:
+  push:
+    paths:
+      - '.github/workflows/read-6.3-html.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  read-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract and show HTML
+        run: |
+          mkdir -p /tmp/upbit63
+          unzip -q Upbit_Flow_Radar_PRO_6_3_UPLOAD.zip -d /tmp/upbit63
+          FILE=/tmp/upbit63/app/src/main/assets/index.html
+          echo "===== HTML FILE INFO ====="
+          wc -l "$FILE"
+          echo "===== HTML SOURCE LINES 1-200 ====="
+          sed -n '1,200p' "$FILE"
